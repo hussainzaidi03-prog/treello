@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Board {
+  id        Int     @id @default(autoincrement())
+  title     String
+  createdAt DateTime @default(now())
+  lists     List[]
+}
+
+model List {
+  id      Int    @id @default(autoincrement())
+  title   String
+  order   Int    @default(0)
+  board   Board  @relation(fields: [boardId], references: [id])
+  boardId Int
+  cards   Card[]
+}
+
+model Card {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  order       Int      @default(0)
+  list        List     @relation(fields: [listId], references: [id])
+  listId      Int
+  createdAt   DateTime @default(now())
+}
